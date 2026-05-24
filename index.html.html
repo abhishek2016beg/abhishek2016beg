@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhishek Kumar — Operations & Supply Chain Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --border: #222222;
+    --accent: #f5a623;
+    --accent2: #e8531a;
+    --text: #f0ede8;
+    --muted: #888880;
+    --green: #4ade80;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-trail {
+    width: 36px; height: 36px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    opacity: 0.4;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 1; opacity: 0.3;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: var(--accent);
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 48px 80px 48px;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before {
+    content: ''; width: 40px; height: 1px; background: var(--accent);
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 9vw, 130px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-title {
+    font-size: 16px; font-weight: 300;
+    color: var(--muted); line-height: 1.6; margin-bottom: 40px;
+    max-width: 400px;
+  }
+  .hero-cta {
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--accent);
+    color: #000; font-weight: 700;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    border: none; cursor: pointer; text-decoration: none;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+  .btn-outline {
+    padding: 14px 32px;
+    border: 1px solid var(--border);
+    color: var(--text); font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    text-decoration: none; transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute; right: -20px; top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 200px; color: rgba(245,166,35,0.04);
+    white-space: nowrap; pointer-events: none; user-select: none;
+  }
+  .hero-stats {
+    position: absolute; bottom: 60px; right: 48px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+  }
+  .stat-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px; text-align: center;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px; color: var(--accent); line-height: 1;
+  }
+  .stat-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-top: 4px;
+  }
+  .hero-line {
+    position: absolute; top: 50%; left: 48px; right: 48px;
+    height: 1px; background: linear-gradient(to right, var(--accent), transparent);
+    opacity: 0.2;
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; position: relative; z-index: 2; }
+  .section-header {
+    display: flex; align-items: center; gap: 20px; margin-bottom: 60px;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; color: var(--accent); letter-spacing: 2px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 64px); letter-spacing: 2px;
+  }
+  .section-line {
+    flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px; align-items: start;
+  }
+  .about-text { font-size: 17px; line-height: 1.8; color: #ccc; }
+  .about-text p + p { margin-top: 20px; }
+  .about-text strong { color: var(--accent); font-weight: 500; }
+  .about-details { display: flex; flex-direction: column; gap: 16px; }
+  .detail-row {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 16px; border-left: 2px solid var(--border);
+    background: var(--surface);
+  }
+  .detail-row:hover { border-left-color: var(--accent); }
+  .detail-label {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); white-space: nowrap; width: 80px; padding-top: 2px;
+  }
+  .detail-val { font-size: 14px; color: var(--text); line-height: 1.5; }
+
+  /* EXPERIENCE */
+  .exp-list { display: flex; flex-direction: column; gap: 2px; }
+  .exp-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid transparent;
+    padding: 32px 36px;
+    transition: border-left-color 0.3s, background 0.3s;
+    cursor: default;
+  }
+  .exp-item:hover {
+    border-left-color: var(--accent);
+    background: var(--surface2);
+  }
+  .exp-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 8px; flex-wrap: wrap; gap: 12px;
+  }
+  .exp-company {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px; letter-spacing: 1px; color: var(--accent);
+  }
+  .exp-period {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 2px; color: var(--muted); text-transform: uppercase;
+    background: var(--surface2); padding: 6px 14px; border: 1px solid var(--border);
+  }
+  .exp-role {
+    font-size: 14px; font-weight: 500; color: var(--text);
+    margin-bottom: 20px; letter-spacing: 0.5px;
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .exp-bullets li {
+    font-size: 14px; color: var(--muted); line-height: 1.6;
+    padding-left: 20px; position: relative;
+  }
+  .exp-bullets li::before {
+    content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 12px;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .skill-card {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 32px 28px;
+    transition: background 0.3s, transform 0.3s;
+  }
+  .skill-card:hover { background: var(--surface2); transform: translateY(-4px); }
+  .skill-icon { font-size: 28px; margin-bottom: 16px; }
+  .skill-title {
+    font-family: 'Bebas Neue', sans-serif; font-size: 22px;
+    letter-spacing: 1px; margin-bottom: 16px; color: var(--accent);
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    font-family: 'DM Mono', monospace; font-size: 10px;
+    letter-spacing: 1px; padding: 5px 10px;
+    background: var(--bg); border: 1px solid var(--border); color: var(--muted);
+  }
+
+  /* ACHIEVEMENTS */
+  .ach-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px;
+  }
+  .ach-item {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 32px; position: relative; overflow: hidden;
+    transition: background 0.3s;
+  }
+  .ach-item:hover { background: var(--surface2); }
+  .ach-item::before {
+    content: attr(data-num);
+    position: absolute; right: 20px; top: 10px;
+    font-family: 'Bebas Neue', sans-serif; font-size: 80px;
+    color: rgba(245,166,35,0.05); pointer-events: none;
+  }
+  .ach-dot {
+    width: 8px; height: 8px; background: var(--green);
+    border-radius: 50%; margin-bottom: 16px;
+  }
+  .ach-text { font-size: 15px; line-height: 1.7; color: #ccc; }
+
+  /* EDUCATION */
+  .edu-list { display: flex; flex-direction: column; gap: 2px; }
+  .edu-item {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 28px 36px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 20px; align-items: center;
+    transition: border-left-color 0.3s;
+    border-left: 3px solid transparent;
+  }
+  .edu-item:hover { border-left-color: var(--accent); }
+  .edu-degree { font-size: 16px; font-weight: 500; margin-bottom: 4px; }
+  .edu-inst { font-size: 13px; color: var(--muted); }
+  .edu-year {
+    font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--accent);
+    text-align: right;
+  }
+
+  /* CONTACT */
+  .contact-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  }
+  .contact-intro { font-size: 17px; line-height: 1.8; color: #ccc; }
+  .contact-intro p + p { margin-top: 20px; }
+  .contact-links { display: flex; flex-direction: column; gap: 2px; }
+  .contact-link {
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 20px 24px;
+    display: flex; align-items: center; gap: 20px;
+    text-decoration: none; color: var(--text);
+    transition: border-left-color 0.3s; border-left: 3px solid transparent;
+  }
+  .contact-link:hover { border-left-color: var(--accent); color: var(--accent); }
+  .contact-link-icon { font-size: 20px; width: 32px; text-align: center; }
+  .contact-link-info { flex: 1; }
+  .contact-link-label {
+    font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
+  }
+  .contact-link-val { font-size: 14px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    position: relative; z-index: 2;
+  }
+  .footer-copy {
+    font-family: 'DM Mono', monospace; font-size: 11px;
+    letter-spacing: 2px; color: var(--muted);
+  }
+  .footer-name {
+    font-family: 'Bebas Neue', sans-serif; font-size: 20px;
+    letter-spacing: 3px; color: var(--accent);
+  }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    section { padding: 60px 20px; }
+    .about-grid, .contact-wrap { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .ach-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .hero-left { padding: 60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AK</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Operations & Supply Chain</div>
+    <h1 class="hero-name">
+      ABHISHEK<br><span>KUMAR</span>
+    </h1>
+    <p class="hero-title">
+      8+ years driving retail operations, supply chain excellence, and loss prevention across India's top quick-commerce & retail giants — Blinkit, Reliance Retail & JioMart.
+    </p>
+    <div class="hero-cta">
+      <a href="#experience" class="btn-primary">View Experience</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-text">OPERATIONS</div>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Years Exp.</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Audit Rate</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">805+</div>
+        <div class="stat-label">DSIRs Closed</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Companies</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I am a <strong>dedicated and result-oriented Retail Operations & Supply Chain professional</strong> with over 8 years of experience spanning quick commerce, multi-site retail, warehousing, and distribution environments.
+      </p>
+      <p>
+        My expertise lies in managing <strong>high-volume stores and warehouses</strong>, leading end-to-end operations, manpower planning, inventory control, SLA adherence, and customer service excellence across India's most dynamic retail brands.
+      </p>
+      <p>
+        I am highly analytical and systems-driven, with hands-on experience in <strong>SAP HANA, WMS/IMS/OMS</strong>, and data analytics tools. I'm known for building high-performing teams, optimizing operational processes, and delivering cost-efficient, scalable business outcomes.
+      </p>
+    </div>
+    <div class="about-details reveal">
+      <div class="detail-row">
+        <div class="detail-label">Location</div>
+        <div class="detail-val">Patna, Bihar — 803221</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Email</div>
+        <div class="detail-val">abhishek2016beg@gmail.com</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Phone</div>
+        <div class="detail-val">+91-9304456384<br>+91-9709910849</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Current</div>
+        <div class="detail-val">Assistant Store Manager @ Blinkit</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">Languages</div>
+        <div class="detail-val">English, Hindi</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-label">LinkedIn</div>
+        <div class="detail-val"><a href="https://www.linkedin.com/in/abhishek2016beg/" target="_blank" style="color:var(--accent);text-decoration:none;">linkedin.com/in/abhishek2016beg</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="exp-list">
+
+    <div class="exp-item reveal">
+      <div class="exp-header">
+        <div class="exp-company">Blinkit</div>
+        <div class="exp-period">Oct 2025 – Present</div>
+      </div>
+      <div class="exp-role">Assistant Store Manager</div>
+      <ul class="exp-bullets">
+        <li>Support the Store Manager in daily operations to ensure smooth and efficient functioning of the Blinkit Express Store.</li>
+        <li>Manage end-to-end inventory: receiving, stock replenishment, cycle counts, expiry checks, and shrinkage control.</li>
+        <li>Ensure timely order fulfillment with high accuracy to meet Blinkit delivery SLAs.</li>
+        <li>Supervise store associates, pickers, and packers to maintain productivity and discipline.</li>
+        <li>Handle vendor coordination for inwarding, discrepancies, and quality checks.</li>
+        <li>Track sales, stock availability, and demand trends to minimize out-of-stock situations.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-header">
+        <div class="exp-company">Reliance Retail</div>
+        <div class="exp-period">Sep 2024 – Oct 2025</div>
+      </div>
+      <div class="exp-role">Senior Executive — SLP (Security & Loss Prevention)</div>
+      <ul class="exp-bullets">
+        <li>Ensured protection of company inventory and assets through security policies, surveillance, investigations, and staff training.</li>
+        <li>Conducted 100% SAS L1 checks optimizing CCTV, DVR, and EAS security system utilization.</li>
+        <li>Reported all incidents within 60 minutes via the CIR system; closed 805+ DSIRs and 6 IRs with actionable plans.</li>
+        <li>Performed regular audits: SLP, monthly cash audits, mock drills, and fire safety training.</li>
+        <li>Investigated theft, fraud, and policy violations; compiled reports and drove recovery actions.</li>
+        <li>Governed LPA/LLPA processes including hiring, training, and raising debit notes for exceptions.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-header">
+        <div class="exp-company">JioMart Partners</div>
+        <div class="exp-period">Sep 2022 – Aug 2024</div>
+      </div>
+      <div class="exp-role">Inventory Supervisor — Tirupati Transport</div>
+      <ul class="exp-bullets">
+        <li>Maintained accurate inventory records and ensured stock levels aligned with system data using SAP HANA, WMS & IMS.</li>
+        <li>Conducted regular cycle counts and full physical inventory audits across multiple warehouses.</li>
+        <li>Classified and segregated stock based on shelf life — good, near-expiry, and expired stock.</li>
+        <li>Ensured zero stock-outs and minimal expiry loss by monitoring near-expiry items proactively.</li>
+        <li>Managed inventory discrepancies through root cause analysis and corrective actions.</li>
+        <li>Optimized warehouse bin locations and improved picking/put-away accuracy.</li>
+      </ul>
+    </div>
+
+    <div class="exp-item reveal">
+      <div class="exp-header">
+        <div class="exp-company">JioBP</div>
+        <div class="exp-period">Aug 2017 – Sep 2022</div>
+      </div>
+      <div class="exp-role">Shift Supervisor — K.G Enterprises</div>
+      <ul class="exp-bullets">
+        <li>Supervised daily fuel station operations during assigned shifts, ensuring smooth workflow and safety compliance.</li>
+        <li>Monitored and maintained inventory levels for petroleum products: petrol, diesel, and lubricants.</li>
+        <li>Ensured strict adherence to Life Protection Rules (LPR-ZT) and company safety policies.</li>
+        <li>Promoted Non-Fuel Retail (NFR) product sales and maintained daily MIS reports on sales, stock, and cash.</li>
+        <li>Conducted routine safety walks of dispensers, electric panels, battery rooms, and server areas.</li>
+        <li>Trained and guided pump attendants and ground staff on safety and customer service procedures.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Skills & Tools</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">🏭</div>
+      <div class="skill-title">Operations</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Store Operations</span>
+        <span class="skill-tag">Supply Chain Mgmt</span>
+        <span class="skill-tag">Manpower Planning</span>
+        <span class="skill-tag">SLA Adherence</span>
+        <span class="skill-tag">Vendor Coordination</span>
+        <span class="skill-tag">Route Planning</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📦</div>
+      <div class="skill-title">Inventory & WMS</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SAP HANA ERP</span>
+        <span class="skill-tag">WMS</span>
+        <span class="skill-tag">IMS</span>
+        <span class="skill-tag">OMS</span>
+        <span class="skill-tag">Cycle Counts</span>
+        <span class="skill-tag">Demand Forecasting</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🛡️</div>
+      <div class="skill-title">Loss Prevention</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SLP Audits</span>
+        <span class="skill-tag">Shrink Control</span>
+        <span class="skill-tag">Fraud Investigation</span>
+        <span class="skill-tag">CCTV / EAS / DVR</span>
+        <span class="skill-tag">LPA/LLPA</span>
+        <span class="skill-tag">Fire Safety</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">📊</div>
+      <div class="skill-title">Analytics & Reporting</div>
+      <div class="skill-tags">
+        <span class="skill-tag">XG-Boost</span>
+        <span class="skill-tag">Tableau</span>
+        <span class="skill-tag">Google Analytics</span>
+        <span class="skill-tag">Excel</span>
+        <span class="skill-tag">MIS Reports</span>
+        <span class="skill-tag">PowerPoint</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">👥</div>
+      <div class="skill-title">Leadership</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Team Supervision</span>
+        <span class="skill-tag">Training & Mentoring</span>
+        <span class="skill-tag">Cross-functional Collab</span>
+        <span class="skill-tag">Conflict Resolution</span>
+        <span class="skill-tag">Performance Mgmt</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">✅</div>
+      <div class="skill-title">Compliance & Audits</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Regulatory Compliance</span>
+        <span class="skill-tag">Pre-PI / PI Audits</span>
+        <span class="skill-tag">MOPR</span>
+        <span class="skill-tag">Cash Audits</span>
+        <span class="skill-tag">Documentation</span>
+        <span class="skill-tag">SOP Adherence</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Key Achievements</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="ach-grid">
+    <div class="ach-item reveal" data-num="01">
+      <div class="ach-dot"></div>
+      <div class="ach-text">Successfully completed <strong style="color:var(--accent)">100% of SAS L1, SLP audits, and monthly compliance checks</strong> at Reliance Retail — zero missed audits across the entire tenure.</div>
+    </div>
+    <div class="ach-item reveal" data-num="02">
+      <div class="ach-dot"></div>
+      <div class="ach-text">Maintained <strong style="color:var(--accent)">below-target shrinkage rates</strong> and reduced loss through effective surveillance and proactive incident management strategies.</div>
+    </div>
+    <div class="ach-item reveal" data-num="03">
+      <div class="ach-dot"></div>
+      <div class="ach-text">Investigated and resolved multiple theft/fraud cases, leading to <strong style="color:var(--accent)">FIR filings and recoveries</strong>, significantly strengthening store-level compliance culture.</div>
+    </div>
+    <div class="ach-item reveal" data-num="04">
+      <div class="ach-dot"></div>
+      <div class="ach-text">Raised and closed <strong style="color:var(--accent)">805+ DSIRs and 6 IRs</strong> with actionable follow-ups and timely resolution — maintaining full documentation integrity.</div>
+    </div>
+    <div class="ach-item reveal" data-num="05">
+      <div class="ach-dot"></div>
+      <div class="ach-text">Achieved <strong style="color:var(--accent)">100% compliance in fire drills, mock drills, and cash audits</strong>, ensuring full operational preparedness across all assigned locations.</div>
+    </div>
+    <div class="ach-item reveal" data-num="06">
+      <div class="ach-dot"></div>
+      <div class="ach-text">Ensured <strong style="color:var(--accent)">zero stock-outs and minimal expiry loss</strong> at JioMart by classifying inventory and implementing near-expiry monitoring protocols.</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header reveal">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-list">
+    <div class="edu-item reveal">
+      <div>
+        <div class="edu-degree">Bachelor of Science — Mathematics</div>
+        <div class="edu-inst">SBSS College, Begusarai · LNMU Darbhanga</div>
+      </div>
+      <div class="edu-year">2022</div>
+    </div>
+    <div class="edu-item reveal">
+      <div>
+        <div class="edu-degree">ADCA — Advanced Diploma in Computer Applications</div>
+        <div class="edu-inst">National Data Academy Center · Certified by iMAS</div>
+      </div>
+      <div class="edu-year">2018</div>
+    </div>
+    <div class="edu-item reveal">
+      <div>
+        <div class="edu-degree">Intermediate (12th)</div>
+        <div class="edu-inst">GD College, Begusarai · BSEB Patna</div>
+      </div>
+      <div class="edu-year">2017</div>
+    </div>
+    <div class="edu-item reveal">
+      <div>
+        <div class="edu-degree">Matriculation (10th)</div>
+        <div class="edu-inst">JK High School, Begusarai · BSEB Patna</div>
+      </div>
+      <div class="edu-year">2015</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--surface); border-top: 1px solid var(--border);">
+  <div class="section-header reveal">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-intro reveal">
+      <p>I'm open to new opportunities in <strong style="color:var(--accent)">Operations Management, Supply Chain, and Retail Leadership</strong> roles across India.</p>
+      <p>With 8+ years of hands-on experience managing complex operations for some of India's largest retail and quick-commerce companies, I bring a proven track record of results, compliance, and team leadership.</p>
+      <p>Feel free to reach out via any of the channels below — I'd love to connect.</p>
+      <br>
+      <a href="https://www.linkedin.com/in/abhishek2016beg/" target="_blank" class="btn-primary" style="display:inline-block; margin-top:8px;">Connect on LinkedIn</a>
+    </div>
+    <div class="contact-links reveal">
+      <a class="contact-link" href="mailto:abhishek2016beg@gmail.com">
+        <div class="contact-link-icon">✉️</div>
+        <div class="contact-link-info">
+          <div class="contact-link-label">Email</div>
+          <div class="contact-link-val">abhishek2016beg@gmail.com</div>
+        </div>
+      </a>
+      <a class="contact-link" href="tel:+919304456384">
+        <div class="contact-link-icon">📱</div>
+        <div class="contact-link-info">
+          <div class="contact-link-label">Primary Phone</div>
+          <div class="contact-link-val">+91-9304456384</div>
+        </div>
+      </a>
+      <a class="contact-link" href="tel:+919709910849">
+        <div class="contact-link-icon">📞</div>
+        <div class="contact-link-info">
+          <div class="contact-link-label">Secondary Phone</div>
+          <div class="contact-link-val">+91-9709910849</div>
+        </div>
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/abhishek2016beg/" target="_blank">
+        <div class="contact-link-icon">💼</div>
+        <div class="contact-link-info">
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-val">linkedin.com/in/abhishek2016beg</div>
+        </div>
+      </a>
+      <div class="contact-link" style="cursor:default;">
+        <div class="contact-link-icon">📍</div>
+        <div class="contact-link-info">
+          <div class="contact-link-label">Location</div>
+          <div class="contact-link-val">Ward No 01, Sultanpur Kanhaipur, Patna — 803221</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2026 Abhishek Kumar. All rights reserved.</div>
+  <div class="footer-name">AK</div>
+  <div class="footer-copy" style="font-family:'DM Sans';text-transform:none;letter-spacing:0;">Patna, Bihar · India</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const trail = document.getElementById('cursorTrail');
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx - 6 + 'px';
+    cursor.style.top = my - 6 + 'px';
+  });
+  setInterval(() => {
+    tx += (mx - tx) * 0.12;
+    ty += (my - ty) * 0.12;
+    trail.style.left = tx - 18 + 'px';
+    trail.style.top = ty - 18 + 'px';
+  }, 16);
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
